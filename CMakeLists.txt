@@ -11,7 +11,7 @@ project(AVRLabs LANGUAGES C)
 find_program(AVR_OBJCOPY avr-objcopy REQUIRED)
 find_program(AVR_SIZE avr-size REQUIRED)
 
-set(LAB_CPU_HZ 1000000 CACHE STRING "CPU clock in Hz for labs 8 and 9")
+set(LAB_CPU_HZ 1000000 CACHE STRING "CPU clock in Hz for labs 8, 9 and 11")
 set(LAB10_CPU_HZ 8000000 CACHE STRING "CPU clock in Hz for lab 10")
 set(LAB8_TEAM 2 CACHE STRING "Timer prescaler table team (1-5)")
 set(LAB10_VARIANT 2 CACHE STRING "TCN75A mode and resolution variant (1-5)")
@@ -46,19 +46,6 @@ add_timer_firmware(lab8_ctc main.c)
 
 add_firmware(lab9 ${LAB_CPU_HZ} lab9/main.c)
 
-set(RTOS_PROJECT lab9/freertos/GccApplication1/GccApplication1)
-set(RTOS_DIR ${RTOS_PROJECT}/FreeRTOS)
-set(RTOS_PORT ${RTOS_DIR}/portable/GCC/ATMega323)
-add_firmware(lab9_freertos ${LAB_CPU_HZ}
-    ${RTOS_PROJECT}/main.c
-    ${RTOS_DIR}/tasks.c
-    ${RTOS_DIR}/queue.c
-    ${RTOS_DIR}/list.c
-    ${RTOS_PORT}/port.c
-    ${RTOS_DIR}/portable/MemMang/heap_4.c
-)
-target_include_directories(lab9_freertos PRIVATE ${RTOS_DIR} ${RTOS_DIR}/include ${RTOS_PORT})
-
 function(add_thermostat_firmware target variant)
     add_firmware(${target} ${LAB10_CPU_HZ} lab10/main.c)
     target_compile_definitions(${target} PRIVATE LAB10_VARIANT=${variant} LAB10_GROUP=${LAB10_GROUP})
@@ -67,3 +54,15 @@ endfunction()
 add_thermostat_firmware(lab10 ${LAB10_VARIANT})
 add_thermostat_firmware(lab10_comparator 1)
 add_thermostat_firmware(lab10_interrupt 2)
+
+set(RTOS_DIR lab11/FreeRTOS)
+set(RTOS_PORT ${RTOS_DIR}/portable/GCC/ATMega323)
+add_firmware(lab11 ${LAB_CPU_HZ}
+    lab11/main.c
+    ${RTOS_DIR}/tasks.c
+    ${RTOS_DIR}/queue.c
+    ${RTOS_DIR}/list.c
+    ${RTOS_PORT}/port.c
+    ${RTOS_DIR}/portable/MemMang/heap_4.c
+)
+target_include_directories(lab11 PRIVATE ${RTOS_DIR} ${RTOS_DIR}/include ${RTOS_PORT})

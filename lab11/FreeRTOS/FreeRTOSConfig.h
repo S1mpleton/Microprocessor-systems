@@ -53,7 +53,8 @@
 #define configCPU_CLOCK_HZ			F_CPU
 // Timer1 uses a 64x prescaler. This tick divides a 1 MHz clock exactly.
 #define configTICK_RATE_HZ			( ( TickType_t ) 125 )
-#define pdMS_TO_TICKS(ms) ((TickType_t)((uint32_t)(ms) * configTICK_RATE_HZ / 1000UL))
+// Round delays up to a whole scheduler tick with a 32-bit intermediate.
+#define pdMS_TO_TICKS(ms) ((TickType_t)(((uint32_t)(ms) * configTICK_RATE_HZ + 999UL) / 1000UL))
 #define configMAX_PRIORITIES		( 4 )
 #define configMINIMAL_STACK_SIZE	( ( unsigned short ) 85 )
 #define configTOTAL_HEAP_SIZE		( (size_t ) ( 1500 ) )
@@ -64,7 +65,7 @@
 #define configQUEUE_REGISTRY_SIZE	0
 
 /* Co-routine definitions. */
-#define configUSE_CO_ROUTINES 		1
+#define configUSE_CO_ROUTINES 		0
 #define configMAX_CO_ROUTINE_PRIORITIES ( 2 )
 
 /* Set the following definitions to 1 to include the API function, or zero

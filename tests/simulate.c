@@ -79,7 +79,10 @@ static void test_snake(avr_t *avr, const char *target)
     press(avr, 4);
     run_ms(avr, 410);
     assert(lcd.vram[0x43] == '>');
-    printf("PASS %s (LCD and timed movement from button inputs)\n", target);
+    // Allow the RTOS tick rounding and the last LCD refresh to finish.
+    run_ms(avr, 13 * 420 + 25);
+    assert(lcd.vram[0x40] == '>' && lcd.vram[0x4f] == 'o');
+    printf("PASS %s (LCD, timed moves from buttons and edge wrap)\n", target);
 }
 
 typedef struct {

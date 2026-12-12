@@ -52,7 +52,7 @@ for team in 1 3 4 5; do
     node "$repo/tests/timer0.mjs" "$team_dir" "$team"
 done
 
-for target in lab9 lab9_freertos; do
+for target in lab9 lab11; do
     run_simulation "$target" "$target" "$build_dir/$target.elf"
 done
 run_simulation lab10-2 lab10 "$build_dir/lab10.elf" 2 8 8000000

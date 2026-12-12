@@ -1,6 +1,6 @@
 #include <assert.h>
 #include <stdio.h>
-#include "../lab9/snake.h"
+#include "../common/snake.h"
 
 static void check_mouse(const Snake *game)
 {

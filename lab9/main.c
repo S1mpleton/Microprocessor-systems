@@ -8,8 +8,8 @@
 #include <util/atomic.h>
 
 #include "../common/lcd.h"
-#include "buttons.h"
-#include "snake.h"
+#include "../common/snake_buttons.h"
+#include "../common/snake.h"
 
 #define TIMER1_PRESCALER 256UL
 
