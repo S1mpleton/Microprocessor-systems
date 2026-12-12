@@ -1,3 +1,1 @@
-# ИЛИ только для конкретных исходников (более безопасный вариант):
-#*.txt working-tree-encoding=cp1251 eol=CRLF
-*.c working-tree-encoding=cp1251 eol=CRLF
+*.c text working-tree-encoding=cp1251 eol=crlf

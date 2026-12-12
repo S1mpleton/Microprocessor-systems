@@ -2,13 +2,13 @@
 
 <item itemtype="Voltimeter" CircId="Voltimeter-16" mainComp="false" Show_id="false" Show_Val="false" Pos="-208,-160" rotation="0" hflip="1" vflip="1" label="Voltimeter-16" idLabPos="-24,-40" labelrot="0" valLabPos="-16,20" valLabRot="0" />
 
-<item itemtype="Oscope" CircId="Oscope-8" mainComp="false" Show_id="false" Show_Val="false" Pos="-52,96" rotation="0" hflip="1" vflip="1" label="Oscope-8" idLabPos="-90,-100" labelrot="0" valLabPos="-16,20" valLabRot="0" Basic_X="135 _Пиксел." Basic_Y="135 _Пиксел." BufferSize="600000 Образцы" InputAdmit="0.1 µ℧" TimDiv="204800000" TimPos="0,-550115370,-433379385,-550115370," VolDiv="1,1,0.630089,1," Tunnels=",,,," Trigger="0" Filter="0.1 V" Trigger="0" AutoSC="0" Tracks="1" HideCh="false,false,false,false," VolPos="0,0,-2.5882,0," />
+<item itemtype="Oscope" CircId="Oscope-8" mainComp="false" Show_id="false" Show_Val="false" Pos="-52,96" rotation="0" hflip="1" vflip="1" label="Oscope-8" idLabPos="-90,-100" labelrot="0" valLabPos="-16,20" valLabRot="0" Basic_X="135 _Пиксел." Basic_Y="135 _Пиксел." BufferSize="600000 Образцы" InputAdmit="0.1 µ℧" TimDiv="10000000000" TimPos="0,0,0,0," VolDiv="1,1,0.630089,1," Tunnels=",,,," Filter="0.1 V" Trigger="0" AutoSC="0" Tracks="2" HideCh="true,true,false,false," VolPos="0,0,0,0," />
 
 <item itemtype="Rail" CircId="Rail-24" mainComp="false" ShowProp="Voltage" Show_id="false" Show_Val="true" Pos="-220,-104" rotation="90" hflip="1" vflip="1" label="Rail-24" idLabPos="-5,-10" labelrot="-90" valLabPos="-12,6" valLabRot="-90" Voltage="5 V" />
 
 <item itemtype="Push" CircId="Push-7" mainComp="false" Show_id="false" Show_Val="false" Pos="36,-16" rotation="0" hflip="1" vflip="1" label="Push-7" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1 _Poles" />
 
-<item itemtype="MCU" CircId="mega32-1" mainComp="false" Show_id="true" Show_Val="false" Pos="-104,-156" rotation="0" hflip="1" vflip="1" label="mega32-1" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Frequency="16 MHz" Program="cmake-build-debug-avr/AVRlabs.hex" Auto_Load="true" saveEepr="true" Logic_Symbol="false" Wdt_enabled="false" varList=",TIMSK,TCCR0,SREG,TCNT0,OCR0,TCCR0,OCR2,R00,R01,EEARH,TCNT2,TCNT2,TCCR2,OCR2,R21,ASSR,ADMUX,OCR1AL,OSCCAL,R00,OCR0,PORTB,PORTC,PORTD,PINA,PINB,PINC,PIND,R19,TCCR0,R21,TIMSK,DDRB,PORTB,R25,R26,R27,R28,R29,R30,R31,SFIOR,SPCR,SPDR,SPH,SPL,SPMCR,SPSR,TCCR2" SerialMon="-1" />
+<item itemtype="MCU" CircId="mega32-1" mainComp="false" Show_id="true" Show_Val="false" Pos="-104,-156" rotation="0" hflip="1" vflip="1" label="mega32-1" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Frequency="1 MHz" Program="../build/lab8_ctc.hex" Auto_Load="true" saveEepr="true" Logic_Symbol="false" Wdt_enabled="false" varList=",TCCR0,TCNT0,OCR0,TIMSK,TIFR,DDRB,PORTB,PIND" SerialMon="-1" />
 
 <item itemtype="Ground" CircId="Ground-11" mainComp="false" Show_id="false" Show_Val="false" Pos="-296,-100" rotation="0" hflip="1" vflip="1" label="Ground-11" idLabPos="-16,8" labelrot="0" valLabPos="-16,20" valLabRot="0" />
 

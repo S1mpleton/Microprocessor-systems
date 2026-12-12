@@ -29,6 +29,7 @@
 #define FREERTOS_CONFIG_H
 
 #include <avr/io.h>
+#include <stdint.h>
 
 /*-----------------------------------------------------------
  * Application specific definitions.
@@ -45,8 +46,14 @@
 #define configUSE_PREEMPTION		1
 #define configUSE_IDLE_HOOK			0
 #define configUSE_TICK_HOOK			0
-#define configCPU_CLOCK_HZ			( ( unsigned long ) 1000000 )
-#define configTICK_RATE_HZ			( ( TickType_t ) 1000 )
+#ifndef F_CPU
+#define F_CPU 1000000UL
+#endif
+#define portPOINTER_SIZE_TYPE uintptr_t
+#define configCPU_CLOCK_HZ			F_CPU
+// Timer1 uses a 64x prescaler. This tick divides a 1 MHz clock exactly.
+#define configTICK_RATE_HZ			( ( TickType_t ) 125 )
+#define pdMS_TO_TICKS(ms) ((TickType_t)((uint32_t)(ms) * configTICK_RATE_HZ / 1000UL))
 #define configMAX_PRIORITIES		( 4 )
 #define configMINIMAL_STACK_SIZE	( ( unsigned short ) 85 )
 #define configTOTAL_HEAP_SIZE		( (size_t ) ( 1500 ) )
