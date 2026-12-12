@@ -95,17 +95,17 @@ function press(board, pin, holdCycles) {
     run(board, holdCycles);
 }
 
-function capture(board, pin, cycles) {
+function capture(board, pin, cycles, port = board.output) {
     const start = board.cpu.cycles;
-    const edges = [[0, Number(board.output.pinState(pin) === PinState.High)]];
+    const edges = [[0, Number(port.pinState(pin) === PinState.High)]];
     const listener = (now, before) => {
         if ((now ^ before) & (1 << pin)) {
             edges.push([board.cpu.cycles - start, (now >> pin) & 1]);
         }
     };
-    board.output.addListener(listener);
+    port.addListener(listener);
     run(board, cycles);
-    board.output.removeListener(listener);
+    port.removeListener(listener);
     return edges;
 }
 
@@ -137,6 +137,8 @@ function testMode(name, divider, waveformBits) {
     run(board, 2_000);
     assert.equal(board.cpu.data[tccr0], waveformBits | dividerBits.get(divider));
     assert(board.cpu.data[portB.DDR] & (1 << pin));
+    assert.equal(board.cpu.data[portD.DDR] & 0x8c, ctc ? 0x80 : 0);
+    assert.equal(board.cpu.data[portD.PORT] & 0x0c, 0x0c);
 
     function setValue(next) {
         while (value !== next) {
@@ -164,6 +166,10 @@ function testMode(name, divider, waveformBits) {
             } else {
                 const tolerance = normal ? 32 : phase || ctc ? 6 : divider + 6;
                 checkWave(edges, period, pulse, tolerance, label);
+            }
+            if (ctc) {
+                const compatEdges = capture(board, 7, duration, board.buttons);
+                checkWave(compatEdges, period, pulse, 6, `${label}, PD7`);
             }
         }
         if (save) traces[value] = { edges, period, duration };

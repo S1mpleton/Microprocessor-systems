@@ -34,15 +34,19 @@ function(add_firmware target cpu_hz)
     )
 endfunction()
 
-function(add_timer_firmware target source)
-    add_firmware(${target} ${LAB_CPU_HZ} lab8/${source})
-    target_compile_definitions(${target} PRIVATE LAB8_TEAM=${LAB8_TEAM})
+add_firmware(lab8 ${LAB_CPU_HZ} lab8/main.c)
+target_compile_definitions(lab8 PRIVATE LAB8_TEAM=${LAB8_TEAM})
+
+function(add_timer_test_firmware target mode)
+    add_firmware(${target} ${LAB_CPU_HZ} lab8/main.c)
+    set_target_properties(${target} PROPERTIES EXCLUDE_FROM_ALL TRUE)
+    target_compile_definitions(${target} PRIVATE LAB8_TEAM=${LAB8_TEAM} LAB8_MODE=${mode})
 endfunction()
 
-add_timer_firmware(lab8_fast fast_pwm.c)
-add_timer_firmware(lab8_phase phase_pwm.c)
-add_timer_firmware(lab8_normal normal_pwm.c)
-add_timer_firmware(lab8_ctc main.c)
+add_timer_test_firmware(lab8_fast MODE_FAST_PWM)
+add_timer_test_firmware(lab8_phase MODE_PHASE_PWM)
+add_timer_test_firmware(lab8_normal MODE_NORMAL)
+add_timer_test_firmware(lab8_ctc MODE_CTC)
 
 add_firmware(lab9 ${LAB_CPU_HZ} lab9/main.c)
 

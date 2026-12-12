@@ -44,11 +44,13 @@ run_simulation() {
     fi
 }
 
+timer_targets=(lab8_fast lab8_phase lab8_normal lab8_ctc)
+cmake --build "$build_dir" --parallel --target "${timer_targets[@]}"
 node "$repo/tests/timer0.mjs" "$build_dir" 2 "$build_dir/oscillograms"
 for team in 1 3 4 5; do
     team_dir="$build_dir/team-$team"
     cmake -S "$repo" -B "$team_dir" -DLAB_CPU_HZ=1000000 -DLAB8_TEAM="$team"
-    cmake --build "$team_dir" --parallel --target lab8_fast lab8_phase lab8_normal lab8_ctc
+    cmake --build "$team_dir" --parallel --target "${timer_targets[@]}"
     node "$repo/tests/timer0.mjs" "$team_dir" "$team"
 done
 

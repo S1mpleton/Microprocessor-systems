@@ -4,7 +4,7 @@
 
 | Работа | Папка | Прошивки |
 | --- | --- | --- |
-| №8. Режимы таймера-счётчика | [lab8](lab8/README.md) | `lab8_fast`, `lab8_phase`, `lab8_normal`, `lab8_ctc` |
+| №8. Режимы таймера-счётчика | [lab8](lab8/README.md) | `lab8` |
 | №9. Змейка на ЖКИ | [lab9](lab9/README.md) | `lab9` |
 | №10. Терморегулятор TCN75A | [lab10](lab10/README.md) | `lab10`, `lab10_comparator`, `lab10_interrupt` |
 | №11. Змейка на ЖКИ с FreeRTOS | [lab11](lab11/README.md) | `lab11` |
